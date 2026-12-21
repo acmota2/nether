@@ -4,7 +4,7 @@
   nether = {
     host = {
       name = "k3s-control";
-      tags = [ "k8s" ];
+      tags = [ "services" "k8s" ];
     };
     users = {
       k8s = { description = "Kubernetes user"; };
