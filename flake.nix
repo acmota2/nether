@@ -10,23 +10,30 @@
     dot-nix-neovim.url = "github:acmota2/dot-nix-neovim";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-anywhere.url = "github:nix-community/nixos-anywhere";
+    quadlet-nix.url = "github:SEIAROTg/quadlet-nix";
     sops-nix.url = "github:Mic92/sops-nix";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
 
-  outputs = {
-    colmena,
-    dot-nix-neovim,
-    nixos-anywhere,
-    nixpkgs,
-    ...
-  }@inputs:
+  outputs =
+    {
+      colmena,
+      dot-nix-neovim,
+      nixos-anywhere,
+      nixpkgs,
+      ...
+    }@inputs:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       lib = nixpkgs.lib;
       hosts = import ./hosts {
-        inherit colmena inputs lib nixpkgs;
+        inherit
+          colmena
+          inputs
+          lib
+          nixpkgs
+          ;
       };
     in
     {
