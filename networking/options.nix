@@ -10,7 +10,7 @@
 
       address = lib.mkOption {
         type = lib.types.str;
-        default = "192.168.1.4";
+        default = "192.168.1.220";
         description = "Address the ingress wildcard DNS record points at.";
       };
 
