@@ -1,10 +1,6 @@
-{ config, ... }:
-
-{
+{ config, ... }: {
   nether = {
-    host = {
-      name = "net-control";
-    };
+    host.name = "net-control";
 
     ingress.routes = {
       auth = {
@@ -91,8 +87,13 @@
     };
 
     users = {
-      net = { description = "Network user"; };
-      deploy = { description = "Deploy user"; isDeploy = true; };
+      net = {
+        description = "Network user";
+      };
+      deploy = {
+        description = "Deploy user";
+        isDeploy = true;
+      };
     };
   };
 

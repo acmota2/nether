@@ -1,14 +1,20 @@
-{ pkgs, ... }:
-
-{
+_: {
   nether = {
     host = {
       name = "k3s-control";
-      tags = [ "services" "k8s" ];
+      tags = [
+        "services"
+        "k8s"
+      ];
     };
     users = {
-      k8s = { description = "Kubernetes user"; };
-      deploy = { description = "Deploy user"; isDeploy = true; };
+      k8s = {
+        description = "Kubernetes user";
+      };
+      deploy = {
+        description = "Deploy user";
+        isDeploy = true;
+      };
     };
   };
 
