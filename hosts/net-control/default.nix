@@ -103,6 +103,7 @@
     ../../networking/nginx
     ../../networking/pi-hole
     ../../services/authentik
+    ../../virtualization
     ./hardware.nix
   ];
 }

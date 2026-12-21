@@ -3,6 +3,7 @@
   # Enable common container config files in /etc/containers
   virtualisation = {
     containers.enable = true;
+    libvirtd.enable = true;
     podman = {
       enable = true;
       dockerCompat = true;
