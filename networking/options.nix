@@ -1,16 +1,16 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   options.nether = {
     ingress = {
       domain = lib.mkOption {
         type = lib.types.str;
-        default = "home.voldemota.xyz";
+        default = "home.${config.nether.domain}";
         description = "Domain under which ingress routes are published.";
       };
 
       address = lib.mkOption {
         type = lib.types.str;
-        default = "192.168.1.220";
+        default = config.nether.hosts.net-control;
         description = "Address the ingress wildcard DNS record points at.";
       };
 
@@ -73,6 +73,35 @@
       };
     };
 
+    endpoints = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            fqdn = lib.mkOption {
+              type = lib.types.str;
+              description = "Public fully-qualified domain name of the endpoint.";
+            };
+
+            url = lib.mkOption {
+              type = lib.types.str;
+              description = "Public HTTPS URL of the endpoint.";
+            };
+
+            host = lib.mkOption {
+              type = lib.types.str;
+              description = "Backend host or address for the endpoint.";
+            };
+
+            port = lib.mkOption {
+              type = lib.types.port;
+              description = "Backend port for the endpoint.";
+            };
+          };
+        }
+      );
+      description = "Derived public endpoints for proxied ingress routes.";
+    };
+
     acme = {
       group = lib.mkOption {
         type = lib.types.str;
@@ -87,4 +116,12 @@
       };
     };
   };
+
+  config.nether.endpoints = lib.mapAttrs (
+    name: route: {
+      fqdn = "${name}.${config.nether.ingress.domain}";
+      url = "https://${name}.${config.nether.ingress.domain}";
+      inherit (route) host port;
+    }
+  ) (lib.filterAttrs (_: route: route.host != null && route.port != null) config.nether.ingress.routes);
 }

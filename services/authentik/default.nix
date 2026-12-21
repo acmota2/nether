@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  authPort = 9000;
+  authPort = config.nether.endpoints.auth.port;
   authentikVersion = "2026.11";
   postgresImage = "docker.io/library/postgres:19-alpine";
   authentikSecretsFile = ../../secrets/authentik.yaml;

@@ -4,21 +4,15 @@ let
 
   hosts = {
     a = {
-      "nether" = {
-        "git" = "192.168.1.11";
-        "k3s-control" = "192.168.1.9";
-        "net-control" = "192.168.1.220";
-        "nfs" = "192.168.1.2";
-        "wings" = "192.168.1.7";
-      };
+      "nether" = lib.removeAttrs config.nether.hosts [ "mc" ];
 
       "." = {
-        "mc" = "192.168.1.7";
+        "mc" = config.nether.hosts.mc;
       };
     };
   };
   inherit (hosts) a;
-  topHost = "voldemota.xyz";
+  topHost = config.nether.domain;
   mkFqdn =
     base: record: if base == "." then "${record}.${topHost}" else "${record}.${base}.${topHost}";
 in
@@ -44,8 +38,8 @@ in
   services = {
     pihole-web = {
       enable = true;
-      hostName = "pi-hole.${ingress.domain}";
-      ports = [ "8080o" ];
+      hostName = config.nether.endpoints.pi-hole.fqdn;
+      ports = [ "${toString config.nether.endpoints.pi-hole.port}o" ];
     };
 
     pihole-ftl = {
