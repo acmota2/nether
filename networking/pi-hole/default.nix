@@ -40,6 +40,10 @@ in
   #     key = "app_pwhash";
   #   };
   # };
+  networking.nameservers = [
+    "127.0.0.1"
+    "1.1.1.1"
+  ];
 
   services = {
     pihole-web = {
@@ -61,6 +65,8 @@ in
         expandHosts = true;
 
         dns = {
+          interface = "enp2s0f0";
+          listeningMode = "BIND";
           hosts = lib.concatLists (
             lib.mapAttrsToList (
               base: records: lib.mapAttrsToList (record: ip: "${ip} ${mkFqdn base record}") records
