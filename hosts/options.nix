@@ -3,6 +3,12 @@
 {
   options = {
     nether = {
+      domain = lib.mkOption {
+        type = lib.types.str;
+        default = "voldemota.xyz";
+        description = "Base DNS domain for the homelab";
+      };
+
       host = {
         name = lib.mkOption {
           type = lib.types.str;
@@ -11,7 +17,7 @@
 
         domain = lib.mkOption {
           type = lib.types.str;
-          default = "nether.voldemota.xyz";
+          default = "nether.${config.nether.domain}";
           description = "Domain for the host";
         };
 
@@ -27,6 +33,18 @@
           default = [ ];
           description = "Colmena tags for grouping";
         };
+
+        is-laptop = lib.mkOption {
+          type = lib.types.bool;
+          default = false;
+          description = "Whether this host is a laptop and should block suspend/power management.";
+        };
+      };
+
+      hosts = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = import ./inventory.nix;
+        description = "Known host addresses by host name";
       };
 
       users = lib.mkOption {
