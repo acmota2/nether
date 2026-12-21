@@ -1,5 +1,4 @@
 { lib, ... }:
-
 {
   options.nether = {
     ingress = {
@@ -19,14 +18,34 @@
         type = lib.types.attrsOf (
           lib.types.submodule {
             options = {
-              host = lib.mkOption {
+              extraLocations = lib.mkOption {
+                type = lib.types.attrsOf lib.types.anything;
+                default = { };
+                description = "Additional nginx location blocks for this route.";
+              };
+
+              extraConfig = lib.mkOption {
                 type = lib.types.str;
-                description = "Backend host or address.";
+                default = "";
+                description = "Extra vhost-level nginx configuration for this route.";
+              };
+
+              host = lib.mkOption {
+                type = lib.types.nullOr lib.types.str;
+                default = null;
+                description = "Backend host or address. Null for routes that are not reverse-proxied.";
               };
 
               port = lib.mkOption {
-                type = lib.types.port;
-                description = "Backend port.";
+                type = lib.types.nullOr lib.types.port;
+                default = null;
+                description = "Backend port. Required when host is set.";
+              };
+
+              root = lib.mkOption {
+                type = lib.types.nullOr lib.types.path;
+                default = null;
+                description = "Serve static files from this root instead of reverse-proxying.";
               };
 
               tls = lib.mkOption {
