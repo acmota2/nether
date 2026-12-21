@@ -13,6 +13,7 @@ let
   specificModules = {
     k3s-control = ./k3s-control;
     net-control = ./net-control;
+    services-control = ./services-control;
   };
 
   commonModules = [
@@ -58,5 +59,6 @@ in
 
     k3s-control = mkColmenaNode "k3s-control";
     net-control = mkColmenaNode "net-control";
+    services-control = mkColmenaNode "services-control";
   };
 }
