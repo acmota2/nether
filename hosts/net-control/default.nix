@@ -7,6 +7,11 @@
     };
 
     ingress.routes = {
+      auth = {
+        host = "127.0.0.1";
+        port = 9000;
+        websockets = true;
+      };
       git = {
         host = "192.168.1.11";
         port = 3000;
@@ -57,6 +62,7 @@
     ../../networking/acme
     ../../networking/nginx
     ../../networking/pi-hole
+    ../../services/authentik
     ./hardware.nix
   ];
 }
