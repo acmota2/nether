@@ -1,16 +1,29 @@
 { config, lib, ... }:
 let
-  inherit (config.nether) ingress;
-  authDomain = config.nether.endpoints.auth.fqdn;
-  netbirdDomain = "netbird.${ingress.domain}";
+  authDomain = config.nether.endpoints-public.auth.fqdn;
+  netbirdDomain = config.nether.endpoints-public.netbird.fqdn;
   netbirdSecretsFile = ../../secrets/netbird.yaml;
   relayPort = config.nether.netbird.relayPort;
 in
 {
-  options.nether.netbird.relayPort = lib.mkOption {
-    type = lib.types.port;
-    default = 33080;
-    description = "Port for the NetBird relay container and its ingress route.";
+  options.nether.netbird = {
+    relayPort = lib.mkOption {
+      type = lib.types.port;
+      default = 33080;
+      description = "Port for the NetBird relay container and its ingress route.";
+    };
+
+    turnMinPort = lib.mkOption {
+      type = lib.types.port;
+      default = 49160;
+      description = "Lowest UDP relay port allocated by coturn.";
+    };
+
+    turnMaxPort = lib.mkOption {
+      type = lib.types.port;
+      default = 49200;
+      description = "Highest UDP relay port allocated by coturn.";
+    };
   };
 
   config = {
@@ -39,9 +52,9 @@ in
       };
     };
 
-    networking.firewall = {
-      allowedTCPPorts = [ 3478 ];
-      allowedUDPPorts = [ 3478 ];
+    services.coturn = {
+      min-port = config.nether.netbird.turnMinPort;
+      max-port = config.nether.netbird.turnMaxPort;
     };
 
     services.netbird.server = {
@@ -62,6 +75,7 @@ in
       coturn = {
         enable = true;
         domain = netbirdDomain;
+        openPorts = [ 3478 ];
         passwordFile = config.sops.secrets.turn_password.path;
       };
 

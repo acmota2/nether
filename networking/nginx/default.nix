@@ -46,6 +46,7 @@ in
     enable = true;
     recommendedTlsSettings = true;
     recommendedProxySettings = true;
+    defaultListenAddresses = [ ingress.address ];
 
     virtualHosts =
       lib.mapAttrs' (

@@ -5,11 +5,6 @@ let
 in
 {
   nether.ingress.routes = {
-    auth = {
-      host = "127.0.0.1";
-      port = 9000;
-      websockets = true;
-    };
     beszel = {
       host = "127.0.0.1";
       port = 8090;
