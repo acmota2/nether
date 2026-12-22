@@ -1,7 +1,4 @@
 { config, ... }:
 {
-  networking = {
-    networkmanager.enable = true;
-    hostName = config.nether.host.name;
-  };
+  networking.hostName = config.nether.host.name;
 }
