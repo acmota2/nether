@@ -46,6 +46,7 @@
         packages = with pkgs; [
           age
           colmena.packages.${system}.colmena
+          jq
           just
           nixos-anywhere.packages.${system}.default
           openssl
