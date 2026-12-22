@@ -12,6 +12,9 @@ let
     };
   };
   inherit (hosts) a;
+  publicHosts = lib.mapAttrsToList (
+    _: endpoint: "${config.nether.ingress-public.address} ${endpoint.fqdn}"
+  ) config.nether.endpoints-public;
   topHost = config.nether.domain;
   mkFqdn =
     base: record: if base == "." then "${record}.${topHost}" else "${record}.${base}.${topHost}";
@@ -34,6 +37,10 @@ in
     "127.0.0.1"
     "1.1.1.1"
   ];
+  networking.resolvconf.extraConfig = ''
+    resolv_conf_local_only=NO
+    name_servers='127.0.0.1 1.1.1.1'
+  '';
 
   services = {
     pihole-web = {
@@ -57,11 +64,13 @@ in
         dns = {
           interface = "enp2s0f0";
           listeningMode = "BIND";
-          hosts = lib.concatLists (
-            lib.mapAttrsToList (
-              base: records: lib.mapAttrsToList (record: ip: "${ip} ${mkFqdn base record}") records
-            ) a
-          );
+          hosts =
+            lib.concatLists (
+              lib.mapAttrsToList (
+                base: records: lib.mapAttrsToList (record: ip: "${ip} ${mkFqdn base record}") records
+              ) a
+            )
+            ++ publicHosts;
 
           upstreams = [
             "1.1.1.1"
@@ -83,5 +92,10 @@ in
       DNSStubListener = false;
       MulticastDNS = false;
     };
+  };
+
+  systemd.services.pihole-ftl = {
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
   };
 }
