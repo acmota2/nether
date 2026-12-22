@@ -5,6 +5,7 @@
     ./laptop.nix
     ../default.nix
     ../networking/routes.nix
+    ../networking/dns
     ../observability/beszel
     ../users
   ];

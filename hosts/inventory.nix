@@ -1,6 +1,6 @@
 {
   k3s-control = "192.168.1.9";
-  net-control = "192.168.1.220";
+  net-control = "192.168.1.4";
   services-control = "192.168.1.5";
   git = "192.168.1.11";
   infisical = "192.168.1.10";
