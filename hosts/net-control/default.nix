@@ -8,6 +8,8 @@
 
     ingress-public.address = "192.168.1.253";
 
+    netbird.client.isLocalRoutingPeer = true;
+
     users = {
       net = {
         description = "Network user";
@@ -38,6 +40,7 @@
     ../../disks/disko
     ../../networking/acme
     ../../networking/netbird
+    ../../networking/netbird/client.nix
     ../../networking/nginx
     ../../networking/nginx-public
     ../../networking/pi-hole

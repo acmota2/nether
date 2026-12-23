@@ -39,6 +39,12 @@
             grpc_socket_keepalive on;
           '';
         };
+        "/static/" = {
+          proxyPass = "http://127.0.0.1:9000";
+          extraConfig = ''
+            proxy_cache_valid 200 1h;
+          '';
+        };
         "/relay" = {
           proxyPass = "http://127.0.0.1:${toString config.nether.netbird.relayPort}";
           proxyWebsockets = true;
