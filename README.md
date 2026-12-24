@@ -8,6 +8,8 @@ This repository currently manages the following machines:
 
 **net-control**: A network management server (nginx, Pi-hole) declared with NixOS.
 
+**nas-control**: A bare-metal NAS (NVMe OS disk, 3x12TB RAID-Z1 ZFS pool managed via Cockpit at `nas-admin.home.voldemota.xyz`, NFS server) that also runs as a k3s worker.
+
 ## Prerequisites
 
 * A local machine with **Nix** installed and **flakes enabled**.
@@ -30,6 +32,12 @@ For the network management server:
 
 ```
 nix build .#nixosConfigurations.net-control.config.system.build.toplevel
+```
+
+For the NAS:
+
+```
+nix build .#nixosConfigurations.nas-control.config.system.build.toplevel
 ```
 
 ### Updating a machine
