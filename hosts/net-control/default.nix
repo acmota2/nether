@@ -1,4 +1,4 @@
-{ config, ... }:
+{ ... }:
 {
   nether = {
     host = {
@@ -6,7 +6,7 @@
       is-laptop = true;
     };
 
-    ingress-public.address = "192.168.1.253";
+    network.interface = "enp2s0f0";
 
     netbird.client.isLocalRoutingPeer = true;
 
@@ -19,21 +19,6 @@
         isDeploy = true;
       };
     };
-  };
-
-  networking = {
-    useDHCP = false;
-    useNetworkd = true;
-    networkmanager.enable = false;
-  };
-
-  systemd.network.networks."10-enp2s0f0" = {
-    matchConfig.Name = "enp2s0f0";
-    networkConfig.DHCP = "ipv4";
-    address = [
-      "192.168.1.4/24"
-      "${config.nether.ingress-public.address}/24"
-    ];
   };
 
   imports = [
