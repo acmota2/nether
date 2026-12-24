@@ -57,14 +57,6 @@ in
       host = hosts.omv;
       port = 80;
     };
-    pelican = {
-      host = hosts.pelican;
-      port = 80;
-    };
-    pelican-new = {
-      host = servicesControl;
-      port = 80;
-    };
     pi-hole = {
       host = "127.0.0.1";
       port = 8080;
