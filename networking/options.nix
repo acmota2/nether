@@ -117,7 +117,7 @@ in
 
       address = lib.mkOption {
         type = lib.types.str;
-        default = config.nether.hosts.net-control;
+        default = config.nether.service-hosts.net-control;
         description = "Address the public ingress listens on and public DNS records point at.";
       };
 
