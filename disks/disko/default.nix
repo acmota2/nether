@@ -6,13 +6,13 @@
     disk = {
       main = {
         type = "disk";
-        device = "/dev/nvme0n1"; # Replace with /dev/disk/by-id/... if you have multiple NVMe drives
+        device = "/dev/nvme0n1";
         content = {
           type = "gpt";
           partitions = {
             ESP = {
               type = "EF00";
-              size = "1G"; # Larger than 500M to avoid filling up with multiple NixOS generations/kernels
+              size = "1G";
               content = {
                 type = "filesystem";
                 format = "vfat";
