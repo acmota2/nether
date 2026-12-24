@@ -7,7 +7,7 @@ let
   listenPort = 8080;
   postgresImage = "docker.io/library/postgres:19-alpine";
   redisImage = "docker.io/library/redis:8-alpine";
-  infisicalImage = "docker.io/infisical/infisical:latest-postgres";
+  infisicalImage = "docker.io/infisical/infisical:v0.167.31";
 in
 {
   sops.secrets = {
