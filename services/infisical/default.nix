@@ -2,8 +2,8 @@
 let
   infisicalSecretsFile = ../../secrets/infisical.yaml;
   quadlet = config.virtualisation.quadlet;
-  servicesIp = config.nether.hosts.services-control;
-  endpoint = config.nether.endpoints."infisical-new";
+  servicesIp = config.nether.network.static-ip;
+  endpoint = config.nether.endpoints.infisical;
   listenPort = 8080;
   postgresImage = "docker.io/library/postgres:19-alpine";
   redisImage = "docker.io/library/redis:8-alpine";
