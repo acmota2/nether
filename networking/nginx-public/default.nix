@@ -50,7 +50,7 @@ let
       rootDir = route.root or null;
       extraLocs = route.extraLocations or { };
       hasRootLocation = extraLocs ? "/";
-      defaultLimitReq = if name == "auth" then "limit_req zone=public_auth burst=20 nodelay;" else "";
+      defaultLimitReq = if name == "auth" then "limit_req zone=public_auth burst=120 nodelay;" else "";
     in
     ''
       server {
@@ -106,8 +106,25 @@ let
       sendfile on;
       keepalive_timeout 65;
 
-      limit_req_zone $binary_remote_addr zone=public_auth:10m rate=10r/s;
-      limit_req_zone $binary_remote_addr zone=public_api:10m rate=20r/s;
+      # Rate limiting is tiered by sensitivity (see routes-public.nix):
+      # - public_auth: general/dynamic traffic on the auth vhost. Sized for a
+      #   cold Authentik flow page load (~40 requests in the first second);
+      #   the previous 10r/s burst=20 rejected legitimate JS chunks (503s).
+      # - public_auth_strict: credential-bearing POSTs only. Keyed by a map
+      #   that is empty for non-POSTs; nginx does not limit empty keys, so
+      #   GETs in strict locations are only subject to public_auth, which
+      #   those locations also declare explicitly.
+      # - public_static: static assets, high backstop only.
+      limit_req_status 429;
+      map $request_method $public_auth_strict_key {
+        POST  $binary_remote_addr;
+        default "";
+      }
+      limit_req_zone $binary_remote_addr zone=public_auth:10m rate=60r/s;
+      limit_req_zone $public_auth_strict_key zone=public_auth_strict:10m rate=5r/s;
+      limit_req_zone $binary_remote_addr zone=public_static:10m rate=300r/s;
+
+      proxy_cache_path /var/cache/nginx-public/proxy_cache levels=1:2 keys_zone=auth_static_cache:10m max_size=100m inactive=60m use_temp_path=off;
 
       map $http_upgrade $connection_upgrade {
         default upgrade;

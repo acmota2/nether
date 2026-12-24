@@ -5,6 +5,35 @@
       host = "127.0.0.1";
       port = 9000;
       websockets = true;
+      # Tiered rate limiting (zones defined in nginx-public/default.nix):
+      # static assets get only a high backstop and are cached; the token
+      # endpoint and flow-executor get the strict zone on POSTs (keyed via
+      # $public_auth_strict_key; GETs skip it) plus the general zone for all
+      # methods. Everything else uses public_auth via location /.
+      extraLocations = {
+        "/static/" = {
+          proxyPass = "http://127.0.0.1:9000";
+          limitReq = "zone=public_static burst=300 nodelay";
+          extraConfig = ''
+            proxy_cache auth_static_cache;
+            proxy_cache_lock on;
+            proxy_cache_valid 200 1h;
+            proxy_cache_use_stale error timeout updating;
+            expires 1h;
+          '';
+        };
+        "= /application/o/token/" = {
+          proxyPass = "http://127.0.0.1:9000";
+          limitReq = "zone=public_auth_strict burst=10 nodelay";
+          extraConfig = "limit_req zone=public_auth burst=120 nodelay;";
+        };
+        "~ ^/api/v3/flows/executor/" = {
+          proxyPass = "http://127.0.0.1:9000";
+          proxyWebsockets = true;
+          limitReq = "zone=public_auth_strict burst=10 nodelay";
+          extraConfig = "limit_req zone=public_auth burst=120 nodelay;";
+        };
+      };
     };
     netbird = {
       root = config.services.netbird.server.dashboard.finalDrv;
