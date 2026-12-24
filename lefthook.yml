@@ -1,0 +1,25 @@
+# Fast pre-commit (format + parse checks only) and pre-push eval check.
+# Hooks are installed automatically by the devShell (see flake.nix shellHook).
+# Emergency bypass: LEFTHOOK=0 git commit / git push
+pre-commit:
+  commands:
+    nixfmt:
+      glob: "*.nix"
+      run: nixfmt {staged_files}
+      stage_fixed: true
+    whitespace-conflict-check:
+      run: git diff --cached --check
+    yaml-parse:
+      # Read-only validation: never format YAML here, and never touch
+      # secrets/ at all — those files are sops-managed/encrypted.
+      glob: "*.yaml"
+      exclude:
+        - "secrets/**"
+      run: yq eval '.' {staged_files} > /dev/null
+
+pre-push:
+  commands:
+    flake-check:
+      # Evaluation-only: catches import/eval errors in all host configs
+      # without building full NixOS toplevels. Drop --no-build for a full build.
+      run: nix flake check --no-build

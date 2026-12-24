@@ -41,6 +41,9 @@
       colmenaHive = hosts.colmenaHive;
       nixosConfigurations = hosts.nixosConfigurations;
 
+      # Formatter (matches pre-commit hook; `nix fmt`)
+      formatter.${system} = pkgs.nixfmt;
+
       # Shell
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
@@ -48,11 +51,18 @@
           colmena.packages.${system}.colmena
           jq
           just
+          lefthook
+          nixfmt
           nixos-anywhere.packages.${system}.default
           openssl
-          ssh-to-age
           sops
+          ssh-to-age
+          yq-go
         ];
+
+        shellHook = ''
+          lefthook install
+        '';
       };
     };
 }
