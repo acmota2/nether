@@ -1,7 +1,7 @@
 { config, ... }:
 let
-  inherit (config.nether) hosts;
-  servicesControl = "services-control.${config.nether.host.domain}";
+  inherit (config.nether) hosts service-hosts;
+  servicesControl = hosts.services-control;
 
   # PVE route config from PVE wiki (Web Interface Via Nginx Proxy), plus
   # Host = backend IP: with the vhost name as Host, console handshakes
@@ -38,19 +38,19 @@ in
       websockets = true;
     };
     git = {
-      host = hosts.git;
+      host = servicesControl;
       port = 3000;
     };
-    git-new = {
-      host = servicesControl;
+    git-old = {
+      host = hosts."git-old";
       port = 3000;
     };
     infisical = {
-      host = hosts.infisical;
+      host = servicesControl;
       port = 8080;
     };
-    infisical-new = {
-      host = servicesControl;
+    infisical-old = {
+      host = hosts."infisical-old";
       port = 8080;
     };
     omv = {
