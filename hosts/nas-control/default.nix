@@ -1,23 +1,51 @@
-_: {
+{ config, ... }:
+{
   nether = {
     host = {
-      name = "compute-control";
-      tags = [ "services" ];
+      name = "nas-control";
+      tags = [
+        "storage"
+        "k8s"
+      ];
     };
+
     users = {
-      compute = {
-        description = "Compute user";
+      nas = {
+        description = "NAS user";
       };
       deploy = {
         description = "Deploy user";
         isDeploy = true;
       };
     };
+
+    # Pool "tank" (3x 12TB, RAID-Z1) is created imperatively via the
+    # Cockpit ZFS UI once the disks are connected; datasets/folders
+    # under /tank stay out of the repo. ARC capped at 8 GiB (default).
+    zfs = {
+      enable = true;
+      ui.enable = true;
+    };
   };
 
+  # Required by ZFS; regenerate per-machine if this host is ever rebuilt
+  # elsewhere: head -c 4 /dev/urandom | od -t x4
+  networking.hostId = "59bb52aa";
+
+  # Cockpit is reached through the private nginx on net-control
+  # (networking/routes.nix: nas-admin route); trust that origin.
+  services.cockpit.allowed-origins = [
+    "https://nas-admin.${config.nether.ingress.domain}"
+  ];
+
   imports = [
-    ../../disks/disko/nas-control.nix
+    ../../disks/disko
+    ../../disks/zfs
     ../../disks/nfs
+    ../../disks/nfs/server.nix
+    ../../disks/iscsi
+    ../../k3s
+    ../../k3s/node.nix
     ./hardware.nix
   ];
 }
