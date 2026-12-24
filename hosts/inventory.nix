@@ -10,6 +10,10 @@
     static-ip = "192.168.1.232";
     service-ip = "192.168.1.233";
   };
+  nas-control = {
+    static-ip = "192.168.1.234";
+    service-ip = "192.168.1.235";
+  };
   git-old = {
     static-ip = "192.168.1.11";
   };
