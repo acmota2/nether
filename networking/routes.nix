@@ -2,6 +2,33 @@
 let
   inherit (config.nether) hosts;
   servicesControl = "services-control.${config.nether.host.domain}";
+
+  # PVE route config from PVE wiki (Web Interface Via Nginx Proxy), plus
+  # Host = backend IP: with the vhost name as Host, console handshakes
+  # stall ~1 min and ticket-expire (401); direct IP is instant.
+  mkPve =
+    host:
+    {
+      inherit host;
+      port = 8006;
+      tls = true;
+      tlsVerify = false;
+      extraLocations."/" = {
+        proxyPass = "https://${host}:8006";
+        proxyWebsockets = true;
+        recommendedProxySettings = false;
+        extraConfig = ''
+          proxy_ssl_verify off;
+          proxy_set_header Host ${host};
+          proxy_buffering off;
+          proxy_connect_timeout 3600s;
+          proxy_send_timeout 3600s;
+          proxy_read_timeout 3600s;
+          send_timeout 3600s;
+          client_max_body_size 0;
+        '';
+      };
+    };
 in
 {
   nether.ingress.routes = {
@@ -43,18 +70,8 @@ in
       port = 8080;
       websockets = false;
     };
-    pve-apps = {
-      host = hosts."pve-apps";
-      port = 8006;
-      tls = true;
-      tlsVerify = false;
-    };
-    pve-infra = {
-      host = hosts."pve-infra";
-      port = 8006;
-      tls = true;
-      tlsVerify = false;
-    };
+    pve-apps = mkPve hosts."pve-apps";
+    pve-infra = mkPve hosts."pve-infra";
     wg = {
       host = hosts.wg;
       port = 10086;
