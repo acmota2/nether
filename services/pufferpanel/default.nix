@@ -47,11 +47,14 @@ in
     "d /var/log/pufferpanel 0755 root root -"
   ];
 
-  networking.firewall.allowedTCPPorts = [
-    endpoint.port
-    sftpPort
-    25565
-  ];
+  networking.firewall = {
+    allowedTCPPorts = [
+      endpoint.port
+      sftpPort
+      25565
+    ];
+    allowedUDPPorts = [ 25565 ];
+  };
 
   virtualisation.quadlet = {
     networks.pufferpanel-net.networkConfig.internal = false;
@@ -68,8 +71,8 @@ in
         publishPorts = [
           "${serviceIp}:${toString endpoint.port}:${toString listenPort}"
           "${serviceIp}:${toString sftpPort}:${toString sftpPort}"
-          # game ports down here
-          "${serviceIp}:25565:25565" # Minecraft
+          # Game server ports are published by PufferPanel on the sibling
+          # containers it creates via the docker socket, not here.
         ];
         environmentFiles = [ config.sops.templates."pufferpanel.env".path ];
         volumes = [
