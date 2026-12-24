@@ -2,6 +2,7 @@
 let
   inherit (config.nether) hosts service-hosts;
   servicesControl = hosts.services-control;
+  servicesControlService = service-hosts.services-control;
 
   # PVE route config from PVE wiki (Web Interface Via Nginx Proxy), plus
   # Host = backend IP: with the vhost name as Host, console handshakes
@@ -61,6 +62,11 @@ in
       host = "127.0.0.1";
       port = 8080;
       websockets = false;
+    };
+    pufferpanel = {
+      host = servicesControlService;
+      port = 8080;
+      websockets = true;
     };
     pve-apps = mkPve hosts."pve-apps";
     pve-infra = mkPve hosts."pve-infra";
