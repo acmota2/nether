@@ -1,15 +1,40 @@
 {
-  k3s-control = "192.168.1.9";
-  net-control = "192.168.1.4";
-  services-control = "192.168.1.5";
-  git = "192.168.1.11";
-  infisical = "192.168.1.10";
-  pelican = "192.168.1.6";
-  omv = "192.168.1.2";
-  nfs = "192.168.1.2";
-  wings = "192.168.1.7";
-  mc = "192.168.1.7";
-  pve-apps = "192.168.1.222";
-  pve-infra = "192.168.1.223";
-  wg = "192.168.1.3";
+  k3s-control = {
+    static-ip = "192.168.1.9";
+  };
+  net-control = {
+    static-ip = "192.168.1.4";
+    service-ip = "192.168.1.253";
+  };
+  services-control = {
+    static-ip = "192.168.1.232";
+    service-ip = "192.168.1.233";
+  };
+  git-old = {
+    static-ip = "192.168.1.11";
+  };
+  infisical-old = {
+    static-ip = "192.168.1.10";
+  };
+  omv = {
+    static-ip = "192.168.1.2";
+  };
+  nfs = {
+    static-ip = "192.168.1.2";
+  };
+  wings = {
+    static-ip = "192.168.1.7";
+  };
+  mc = {
+    static-ip = "192.168.1.7";
+  };
+  pve-apps = {
+    static-ip = "192.168.1.222";
+  };
+  pve-infra = {
+    static-ip = "192.168.1.223";
+  };
+  wg = {
+    static-ip = "192.168.1.3";
+  };
 }

@@ -1,8 +1,40 @@
 { config, lib, ... }:
 
+let
+  inventory = import ./inventory.nix;
+  hostNetwork = inventory.${config.nether.host.name} or { };
+in
+
 {
   options = {
     nether = {
+      network = {
+        static-ip = lib.mkOption {
+          type = lib.types.str;
+          default =
+            hostNetwork.static-ip or (throw "nether.network.static-ip is required for ${config.nether.host.name}");
+          description = "Primary/internal IPv4 address for this machine";
+        };
+
+        service-ip = lib.mkOption {
+          type = lib.types.nullOr lib.types.str;
+          default = hostNetwork.service-ip or null;
+          description = "Optional secondary IPv4 address used for published services";
+        };
+
+        prefix-length = lib.mkOption {
+          type = lib.types.ints.between 0 32;
+          default = 24;
+          description = "IPv4 prefix length used when assigning static addresses";
+        };
+
+        interface = lib.mkOption {
+          type = lib.types.str;
+          default = "en*";
+          description = "systemd-networkd interface name or glob for the static address configuration";
+        };
+      };
+
       domain = lib.mkOption {
         type = lib.types.str;
         default = "voldemota.xyz";
@@ -43,8 +75,16 @@
 
       hosts = lib.mkOption {
         type = lib.types.attrsOf lib.types.str;
-        default = import ./inventory.nix;
-        description = "Known host addresses by host name";
+        default = lib.mapAttrs (_: entry: entry.static-ip) inventory;
+        description = "Known host primary addresses by host name";
+      };
+
+      service-hosts = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = lib.mapAttrs (_: entry: entry.service-ip) (
+          lib.filterAttrs (_: entry: entry ? service-ip) inventory
+        );
+        description = "Known host service addresses by host name";
       };
 
       users = lib.mkOption {
