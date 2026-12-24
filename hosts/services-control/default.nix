@@ -25,6 +25,7 @@
 
   imports = [
     ../../disks/disko/non-nvme.nix
+    ../../disks/nfs
     ../../observability/beszel
     ../../services/forgejo
     ../../services/infisical
