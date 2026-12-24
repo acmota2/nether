@@ -4,7 +4,9 @@ let
 
   hosts = {
     a = {
-      "nether" = lib.removeAttrs config.nether.hosts [ "mc" ];
+      "nether" = lib.removeAttrs config.nether.hosts [ "mc" ] // {
+        git = config.nether.service-hosts.services-control;
+      };
 
       "." = {
         "mc" = config.nether.hosts.mc;
