@@ -24,10 +24,11 @@
   ];
 
   imports = [
-    ../../disks/disko
+    ../../disks/disko/non-nvme.nix
+    ../../observability/beszel
     ../../services/forgejo
     ../../services/infisical
-    ../../services/pelican
+    ../../services/pufferpanel
     ../../virtualization
     ./hardware.nix
   ];
