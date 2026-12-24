@@ -2,8 +2,9 @@
 let
   forgejoSecretsFile = ../../secrets/forgejo.yaml;
   quadlet = config.virtualisation.quadlet;
-  servicesIp = config.nether.hosts.services-control;
-  endpoint = config.nether.endpoints."git-new";
+  servicesIp = config.nether.network.static-ip;
+  serviceIp = config.nether.network.service-ip;
+  endpoint = config.nether.endpoints.git;
   httpPort = endpoint.port;
   sshPort = 2222;
   postgresImage = "docker.io/library/postgres:19-alpine";
