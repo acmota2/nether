@@ -6,11 +6,20 @@ let
   serviceIp = config.nether.network.service-ip;
   endpoint = config.nether.endpoints.git;
   httpPort = endpoint.port;
-  sshPort = 2222;
+  sshDomain = "git.nether.${config.nether.domain}";
+  sshPort = 22;
+  sshListenPort = 2222; # Forgejo user can't bind to 22
   postgresImage = "docker.io/library/postgres:19-alpine";
   forgejoImage = "codeberg.org/forgejo/forgejo:13";
 in
 {
+  assertions = [
+    {
+      assertion = serviceIp != null;
+      message = "Forgejo SSH requires nether.network.service-ip to be configured";
+    }
+  ];
+
   sops.secrets = {
     forgejo_db_password = {
       sopsFile = forgejoSecretsFile;
@@ -45,10 +54,11 @@ in
       FORGEJO__server__ROOT_URL=${endpoint.url}/
       FORGEJO__server__DOMAIN=${endpoint.fqdn}
       FORGEJO__server__HTTP_PORT=${toString httpPort}
-      FORGEJO__server__SSH_DOMAIN=${config.nether.host.address}
+      FORGEJO__server__SSH_DOMAIN=${sshDomain}
       FORGEJO__server__SSH_PORT=${toString sshPort}
       FORGEJO__server__START_SSH_SERVER=true
-      FORGEJO__server__SSH_LISTEN_PORT=${toString sshPort}
+      FORGEJO__server__SSH_LISTEN_PORT=${toString sshListenPort}
+      FORGEJO__service__NO_REPLY_ADDRESS=noreply.${endpoint.fqdn}
     '';
   };
 
@@ -104,7 +114,7 @@ in
           networks = [ quadlet.networks.forgejo-net.ref ];
           publishPorts = [
             "${servicesIp}:${toString httpPort}:${toString httpPort}"
-            "${servicesIp}:${toString sshPort}:${toString sshPort}"
+            "${serviceIp}:${toString sshPort}:${toString sshListenPort}"
           ];
           environmentFiles = [ config.sops.templates."forgejo.env".path ];
           volumes = [
