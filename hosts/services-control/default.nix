@@ -1,4 +1,4 @@
-{ ... }: {
+{ config, ... }: {
   nether = {
     host = {
       name = "services-control";
@@ -15,6 +15,13 @@
       };
     };
   };
+
+  services.openssh.listenAddresses = [
+    {
+      addr = config.nether.network.static-ip;
+      port = 22;
+    }
+  ];
 
   imports = [
     ../../disks/disko
