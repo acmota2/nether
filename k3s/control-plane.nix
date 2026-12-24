@@ -4,8 +4,7 @@
     role = "server";
     enable = true;
 
-    # TODO: upgrade to 1.36 when migrating homelab
-    package = pkgs.k3s_1_35;
+    package = pkgs.k3s_1_36;
 
     extraFlags = [
       "--bind-address 0.0.0.0"
