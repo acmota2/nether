@@ -3,6 +3,7 @@ keys:
   - &EnderDragon age1e2ww68t6ekwk3d6c6k7u6wswnutsuqtht75yseerf7nynsvj6ezq3wtwk7
   - &k3s-control age1vpzmg00a5wflj42s5j83axnp0edeey3ukcghnzed3vdwl0myudyqnhzssd
   - &net-control age1my58pdspq49a9zlysrfuc2sq9k64yzuuh8u9xeaywf6uzkn369hq7v55s4
+  - &services-control age14kpefu4q95006zke8z0k3kz74snu308nnvagdm8fljafa45839sqtggh7y
 creation_rules:
   - path_regex: secrets\/[^/]+\.(ya?ml$|env)
     key_groups:
@@ -11,3 +12,4 @@ creation_rules:
           - *EnderDragon
           - *k3s-control
           - *net-control
+          - *services-control
