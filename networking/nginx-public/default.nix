@@ -19,8 +19,8 @@ let
         ++ lib.optional ((loc.proxyPass or null) != null) ''
           proxy_pass ${loc.proxyPass};
           proxy_http_version 1.1;
-          proxy_read_timeout 60s;
-          proxy_send_timeout 60s;
+          proxy_read_timeout ${if (loc.proxyWebsockets or false) then "3600s" else "60s"};
+          proxy_send_timeout ${if (loc.proxyWebsockets or false) then "3600s" else "60s"};
           proxy_set_header Host $host;
           proxy_set_header X-Real-IP $remote_addr;
           proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -30,6 +30,7 @@ let
         ++ lib.optional (loc.proxyWebsockets or false) ''
           proxy_set_header Upgrade $http_upgrade;
           proxy_set_header Connection $connection_upgrade;
+          proxy_buffering off;
         ''
         ++ lib.optional ((loc.extraConfig or null) != null) loc.extraConfig;
     in
@@ -68,8 +69,8 @@ let
             ${defaultLimitReq}
             proxy_pass ${scheme}://${host}:${toString port};
             proxy_http_version 1.1;
-            proxy_read_timeout 60s;
-            proxy_send_timeout 60s;
+            proxy_read_timeout ${if (route.websockets or false) then "3600s" else "60s"};
+            proxy_send_timeout ${if (route.websockets or false) then "3600s" else "60s"};
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
