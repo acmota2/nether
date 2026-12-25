@@ -12,6 +12,7 @@
     users = {
       nas = {
         description = "NAS user";
+        hashedPassword = "$y$j9T$IHTThuDFVWNI74Nr4nubk0$kcfgx9VtYd/q4eH9hm2jlMePLMpEOowwkaNvMLJa/zA";
       };
       deploy = {
         description = "Deploy user";
