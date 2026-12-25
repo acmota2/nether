@@ -2,9 +2,10 @@
 let
   network = config.nether.network;
   prefixLength = toString network.prefix-length;
-  addresses =
-    [ "${network.static-ip}/${prefixLength}" ]
-    ++ lib.optional (network.service-ip != null) "${network.service-ip}/${prefixLength}";
+  addresses = [
+    "${network.static-ip}/${prefixLength}"
+  ]
+  ++ lib.optional (network.service-ip != null) "${network.service-ip}/${prefixLength}";
 in
 {
   networking.hostName = config.nether.host.name;
@@ -22,7 +23,9 @@ in
       DHCP = "ipv4";
       IPv6AcceptRA = false;
       LinkLocalAddressing = false;
+      DNS = [ config.nether.hosts.net-control ];
     };
+    dhcpV4Config.UseDNS = false;
     address = addresses;
   };
 }
