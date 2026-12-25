@@ -4,9 +4,6 @@ let
   servicesControl = hosts.services-control;
   servicesControlService = service-hosts.services-control;
 
-  # PVE route config from PVE wiki (Web Interface Via Nginx Proxy), plus
-  # Host = backend IP: with the vhost name as Host, console handshakes
-  # stall ~1 min and ticket-expire (401); direct IP is instant.
   mkPve = host: {
     inherit host;
     port = 8006;
@@ -55,6 +52,8 @@ in
     nas-admin = {
       host = service-hosts.nas-control;
       port = 9090;
+      tls = true;
+      tlsVerify = false;
       websockets = true;
     };
     omv = {
