@@ -1,11 +1,8 @@
-# TODO(nas-control): at install time, generate the host age key on the
-# machine (ssh-to-age), add `&nas-control age1...` under keys and
-# `*nas-control` to the key_group below, then encrypt secrets/k3s.yaml
-# (currently an unencrypted placeholder) with the k3s node token.
 keys:
   - &Allay age184ftm4s9hy99yl9l9hvy0a2y2qa8c6hkq9velwclsjggsfdh033qjv2606
   - &EnderDragon age1e2ww68t6ekwk3d6c6k7u6wswnutsuqtht75yseerf7nynsvj6ezq3wtwk7
   - &k3s-control age1vpzmg00a5wflj42s5j83axnp0edeey3ukcghnzed3vdwl0myudyqnhzssd
+  - &nas-control age1uj2lwlw628drrfzkc8gh0qgf04dfkdwy3sl9s4xhea0g4lt4dv8q5d420n
   - &net-control age1my58pdspq49a9zlysrfuc2sq9k64yzuuh8u9xeaywf6uzkn369hq7v55s4
   - &services-control age14kpefu4q95006zke8z0k3kz74snu308nnvagdm8fljafa45839sqtggh7y
 creation_rules:
@@ -15,5 +12,6 @@ creation_rules:
           - *Allay
           - *EnderDragon
           - *k3s-control
+          - *nas-control
           - *net-control
           - *services-control
