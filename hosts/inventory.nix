@@ -14,25 +14,10 @@
     static-ip = "192.168.1.234";
     service-ip = "192.168.1.235";
   };
-  omv = {
-    static-ip = "192.168.1.2";
-  };
-  nfs = {
-    static-ip = "192.168.1.2";
-  };
   wings = {
     static-ip = "192.168.1.7";
   };
   mc = {
     static-ip = "192.168.1.7";
-  };
-  pve-apps = {
-    static-ip = "192.168.1.222";
-  };
-  pve-infra = {
-    static-ip = "192.168.1.223";
-  };
-  wg = {
-    static-ip = "192.168.1.3";
   };
 }
