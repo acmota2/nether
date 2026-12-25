@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 {
   nether = {
     host = {
@@ -20,17 +20,12 @@
       };
     };
 
-    # Pool "tank" (3x 12TB, RAID-Z1) is created imperatively via the
-    # Cockpit ZFS UI once the disks are connected; datasets/folders
-    # under /tank stay out of the repo. ARC capped at 8 GiB (default).
     zfs = {
       enable = true;
       ui.enable = true;
     };
   };
 
-  # Required by ZFS; regenerate per-machine if this host is ever rebuilt
-  # elsewhere: head -c 4 /dev/urandom | od -t x4
   networking.hostId = "59bb52aa";
 
   services.cockpit.allowed-origins = [
@@ -38,6 +33,11 @@
     "https://${config.nether.network.static-ip}:9090"
     "https://${config.nether.network.service-ip}:9090"
   ];
+
+  systemd.network.networks."10-nether-static" = {
+    networkConfig.DHCP = lib.mkForce "no";
+    routes = [ { Gateway = "192.168.1.1"; } ];
+  };
 
   imports = [
     ../../disks/disko
