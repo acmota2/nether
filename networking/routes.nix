@@ -37,16 +37,8 @@ in
       host = servicesControl;
       port = 3000;
     };
-    git-old = {
-      host = hosts."git-old";
-      port = 3000;
-    };
     infisical = {
       host = servicesControl;
-      port = 8080;
-    };
-    infisical-old = {
-      host = hosts."infisical-old";
       port = 8080;
     };
     nas-admin = {

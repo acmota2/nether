@@ -14,12 +14,6 @@
     static-ip = "192.168.1.234";
     service-ip = "192.168.1.235";
   };
-  git-old = {
-    static-ip = "192.168.1.11";
-  };
-  infisical-old = {
-    static-ip = "192.168.1.10";
-  };
   omv = {
     static-ip = "192.168.1.2";
   };
