@@ -33,10 +33,10 @@
   # elsewhere: head -c 4 /dev/urandom | od -t x4
   networking.hostId = "59bb52aa";
 
-  # Cockpit is reached through the private nginx on net-control
-  # (networking/routes.nix: nas-admin route); trust that origin.
   services.cockpit.allowed-origins = [
     "https://nas-admin.${config.nether.ingress.domain}"
+    "https://${config.nether.network.static-ip}:9090"
+    "https://${config.nether.network.service-ip}:9090"
   ];
 
   imports = [
