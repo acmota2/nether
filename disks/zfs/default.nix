@@ -26,7 +26,10 @@ in
 
     services.zfs.autoScrub.enable = cfg.autoScrub.enable;
 
-    environment.systemPackages = with pkgs; [ zfs ];
+    environment.systemPackages = with pkgs; [
+      zfs
+      smartmontools
+    ];
 
     services.cockpit = lib.mkIf cfg.ui.enable {
       enable = true;
