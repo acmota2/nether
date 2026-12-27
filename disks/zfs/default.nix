@@ -33,7 +33,10 @@ in
 
     services.cockpit = lib.mkIf cfg.ui.enable {
       enable = true;
-      plugins = with pkgs; [ cockpit-zfs ];
+      plugins = with pkgs; [
+        cockpit-zfs
+        cockpit-files
+      ];
       openFirewall = true;
     };
   };
