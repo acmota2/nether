@@ -32,7 +32,7 @@
     enable = true;
     openFirewall = true;
     settings.global = {
-      include = "/etc/samba/shares.d/*.conf";
+      include = "/etc/samba/shares.conf";
     };
   };
 
