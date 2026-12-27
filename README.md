@@ -1,49 +1,34 @@
 # Nether
 
-This repository contains the NixOS configurations for my homelab servers. The entire setup is managed using Nix Flakes to ensure it is reproducible, declarative, and version-controlled.
+This repository contains the NixOS configurations for my homelab servers. The entire setup is managed using Nix Flakes to ensure it is reproducible, declarative, and version-controlled. Secrets are encrypted with sops-nix.
 
-This repository currently manages the following machines:
-
-**k3s-control**: A k3s Kubernetes control plane declared with NixOS.
-
-**net-control**: A network management server (nginx, Pi-hole) declared with NixOS.
-
-**nas-control**: A bare-metal NAS (NVMe OS disk, 3x12TB RAID-Z1 ZFS pool managed via Cockpit at `nas-admin.home.voldemota.xyz`, NFS server) that also runs as a k3s worker.
-
-## Prerequisites
-
-* A local machine with **Nix** installed and **flakes enabled**.
-
-* SSH access to the target machine(s) with a root user.
+| Host | Role | Static IP | Service IP | Kind |
+| --- | --- | --- | --- | --- |
+| `k3s-control` | Main Kubernetes machine (k3s control plane) | 192.168.1.236 | N/A | Desktop |
+| `nas-control` | NAS (ZFS, Samba, NFS server) and Kubernetes agent | 192.168.1.234 | 192.168.1.235 | Desktop |
+| `net-control` | Network management: nginx ingress, Pi-hole, NetBird | 192.168.1.230 | 192.168.1.231 | Laptop |
+| `services-control` | Services Kubernetes depends on, and game servers | 192.168.1.232 | 192.168.1.233 | Laptop |
 
 ## Usage
 
-### Building a Configuration
+You'll need Nix with flakes enabled. Running `direnv allow` loads a devShell with everything used below (Colmena, sops, nixos-anywhere, ...). Machines are deployed over SSH as the `deploy` user, which has passwordless sudo and key-only access.
 
-To verify that a machine's configuration builds correctly without deploying it, run the following command from the repository root. This is useful as a "dry-run" to catch errors.
-
-For the Kubernetes control plane:
-
-```
-nix build .#nixosConfigurations.k3s-control.config.system.build.toplevel
-```
-
-For the network management server:
-
-```
-nix build .#nixosConfigurations.net-control.config.system.build.toplevel
-```
-
-For the NAS:
-
-```
-nix build .#nixosConfigurations.nas-control.config.system.build.toplevel
-```
-
-### Updating a machine
-
-This can be done remotely using Colmena. It is only needed to have the host correctly configured with ssh for the target machine. Then, to update a machine, run the following command:
+To check that a configuration builds:
 
 ```sh
-colmena apply --on <machine-name>
+nix build .#nixosConfigurations.<host>.config.system.build.toplevel
 ```
+
+To deploy it:
+
+```sh
+colmena apply --on <host>
+```
+
+## Installing a new host
+
+`just install-host <hostname> <host>` provisions a blank machine with `nixos-anywhere`: it installs the flake configuration for `<hostname>`, generates its `hardware.nix` from the target machine, and builds remotely.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
