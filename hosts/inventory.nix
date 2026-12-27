@@ -1,10 +1,10 @@
 {
   k3s-control = {
-    static-ip = "192.168.1.9";
+    static-ip = "192.168.1.236";
   };
   net-control = {
-    static-ip = "192.168.1.4";
-    service-ip = "192.168.1.253";
+    static-ip = "192.168.1.230";
+    service-ip = "192.168.1.231";
   };
   services-control = {
     static-ip = "192.168.1.232";
