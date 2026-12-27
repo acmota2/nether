@@ -19,7 +19,7 @@ _: {
   };
 
   imports = [
-    ../../disks/disko/k3s-control.nix
+    ../../disks/disko
     ../../disks/iscsi
     ../../disks/nfs
     ../../k3s/control-plane.nix
