@@ -28,6 +28,14 @@
 
   networking.hostId = "59bb52aa";
 
+  services.samba = {
+    enable = true;
+    openFirewall = true;
+    settings.global = {
+      include = "/etc/samba/shares.d/*.conf";
+    };
+  };
+
   services.cockpit.allowed-origins = [
     "https://nas-admin.${config.nether.ingress.domain}"
     "https://${config.nether.network.static-ip}:9090"
