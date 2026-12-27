@@ -57,6 +57,12 @@ in
       max-port = config.nether.netbird.turnMaxPort;
     };
 
+    systemd.services.netbird-management = {
+      serviceConfig.RestartSec = "10s";
+      unitConfig.StartLimitBurst = 20;
+      unitConfig.StartLimitIntervalSec = "5min";
+    };
+
     services.netbird.server = {
       enable = true;
       enableNginx = false;
