@@ -14,7 +14,7 @@
         enable = true;
         exports = lib.concatStringsSep "\n" [
           "${config.nether.nfs.server.exportPath} ${
-            lib.concatMapStringsSep " " (ip: "${ip}(rw,sync,no_subtree_check)") (
+            lib.concatMapStringsSep " " (ip: "${ip}(rw,sync,no_subtree_check,crossmnt)") (
               lib.unique (lib.attrValues (lib.filterAttrs (name: _: name != "net-control") config.nether.hosts))
             )
           }"
