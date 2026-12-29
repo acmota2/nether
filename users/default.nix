@@ -18,7 +18,7 @@ in
         hashedPassword ? null,
       }:
       let
-        password =
+        userHashedPassword =
           if isDeploy then
             null
           else if hashedPassword != null then
@@ -27,7 +27,8 @@ in
             adminPasswordHash;
       in
       {
-        inherit description password;
+        inherit description;
+        hashedPassword = userHashedPassword;
         shell = pkgs.bash;
         isNormalUser = true;
         extraGroups =
