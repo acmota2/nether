@@ -35,15 +35,6 @@ in
   #     key = "app_pwhash";
   #   };
   # };
-  networking.nameservers = [
-    "127.0.0.1"
-    "1.1.1.1"
-  ];
-  networking.resolvconf.extraConfig = ''
-    resolv_conf_local_only=NO
-    name_servers='127.0.0.1 1.1.1.1'
-  '';
-
   services = {
     pihole-web = {
       enable = true;

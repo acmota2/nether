@@ -1,14 +1,12 @@
-{ config, lib, ... }:
+{ config, ... }:
 let
   dnsIp = config.nether.hosts.net-control;
 in
 {
-  networking.nameservers = lib.mkDefault [
-    dnsIp
-    "1.1.1.1"
-  ];
-  networking.resolvconf.extraConfig = lib.mkDefault ''
+  networking.nameservers = [ dnsIp ];
+  networking.resolvconf.extraConfig = ''
     resolv_conf_local_only=NO
-    name_servers='${dnsIp} 1.1.1.1'
+    name_servers='${dnsIp}'
   '';
+  services.resolved.fallbackDns = [ ];
 }

@@ -5,6 +5,7 @@
       name = "nas-control";
       tags = [
         "storage"
+        "nas"
         "k8s"
       ];
     };
@@ -41,11 +42,6 @@
     "https://${config.nether.network.static-ip}:9090"
     "https://${config.nether.network.service-ip}:9090"
   ];
-
-  systemd.network.networks."10-nether-static" = {
-    networkConfig.DHCP = lib.mkForce "no";
-    routes = [ { Gateway = "192.168.1.1"; } ];
-  };
 
   imports = [
     ../../disks/disko

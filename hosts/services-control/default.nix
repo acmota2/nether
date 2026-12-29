@@ -3,7 +3,10 @@
     host = {
       name = "services-control";
       is-laptop = true;
-      tags = [ "services" ];
+      tags = [
+        "nas"
+        "services"
+      ];
     };
     users = {
       services = {

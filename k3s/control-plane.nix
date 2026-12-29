@@ -13,6 +13,8 @@
       "--disable servicelb"
       "--disable traefik"
       "--tls-san=${config.nether.host.address}"
+      # TODO: change when creating more nodes
+      "--node-label=overworld/av1-capable=true"
     ];
   };
 

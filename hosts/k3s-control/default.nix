@@ -1,10 +1,12 @@
-_: {
+{ config, lib, ... }:
+{
   nether = {
     host = {
       name = "k3s-control";
       tags = [
         "services"
         "k8s"
+        "nas"
       ];
     };
     users = {

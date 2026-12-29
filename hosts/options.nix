@@ -12,7 +12,8 @@ in
         static-ip = lib.mkOption {
           type = lib.types.str;
           default =
-            hostNetwork.static-ip or (throw "nether.network.static-ip is required for ${config.nether.host.name}");
+            hostNetwork.static-ip
+              or (throw "nether.network.static-ip is required for ${config.nether.host.name}");
           description = "Primary/internal IPv4 address for this machine";
         };
 
@@ -26,6 +27,12 @@ in
           type = lib.types.ints.between 0 32;
           default = 24;
           description = "IPv4 prefix length used when assigning static addresses";
+        };
+
+        gateway = lib.mkOption {
+          type = lib.types.str;
+          default = "192.168.1.1";
+          description = "Default gateway IPv4 address";
         };
 
         interface = lib.mkOption {
@@ -88,19 +95,21 @@ in
       };
 
       users = lib.mkOption {
-        type = lib.types.attrsOf (lib.types.submodule {
-          options = {
-            description = lib.mkOption {
-              type = lib.types.str;
+        type = lib.types.attrsOf (
+          lib.types.submodule {
+            options = {
+              description = lib.mkOption {
+                type = lib.types.str;
+              };
+              isDeploy = lib.mkEnableOption "deploy user";
+              hashedPassword = lib.mkOption {
+                type = lib.types.nullOr lib.types.str;
+                default = null;
+                description = "Pre-hashed password for sudo/console auth (null for deploy users).";
+              };
             };
-            isDeploy = lib.mkEnableOption "deploy user";
-            hashedPassword = lib.mkOption {
-              type = lib.types.nullOr lib.types.str;
-              default = null;
-              description = "Pre-hashed password for sudo/console auth (null for deploy users).";
-            };
-          };
-        });
+          }
+        );
         description = "Users for the host";
       };
 

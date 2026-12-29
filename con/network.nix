@@ -20,12 +20,12 @@ in
   systemd.network.networks."10-nether-static" = {
     matchConfig.Name = network.interface;
     networkConfig = {
-      DHCP = "ipv4";
+      DHCP = "no";
       IPv6AcceptRA = false;
       LinkLocalAddressing = false;
       DNS = [ config.nether.hosts.net-control ];
     };
-    dhcpV4Config.UseDNS = false;
+    routes = [ { Gateway = network.gateway; } ];
     address = addresses;
   };
 }
