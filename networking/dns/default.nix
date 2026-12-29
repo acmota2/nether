@@ -8,5 +8,5 @@ in
     resolv_conf_local_only=NO
     name_servers='${dnsIp}'
   '';
-  services.resolved.fallbackDns = [ ];
+  services.resolved.settings.Resolve.FallbackDNS = [ ];
 }

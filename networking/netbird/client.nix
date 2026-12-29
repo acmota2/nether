@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  unstable,
+  ...
+}:
 {
   options.nether.netbird.client.isLocalRoutingPeer =
     lib.mkEnableOption "Enable if is routing peer for local netowrk";
@@ -9,6 +14,8 @@
       format = "yaml";
       key = "setup_key";
     };
+    services.netbird.package = unstable.netbird;
+
     services.netbird.clients.wt0 = {
       login = {
         enable = true;

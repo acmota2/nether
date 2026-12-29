@@ -10,7 +10,7 @@ let
   sshPort = 22;
   sshListenPort = 2222; # Forgejo user can't bind to 22
   postgresImage = "docker.io/library/postgres:19-alpine";
-  forgejoImage = "codeberg.org/forgejo/forgejo:13";
+  forgejoImage = "codeberg.org/forgejo/forgejo:15";
 in
 {
   assertions = [

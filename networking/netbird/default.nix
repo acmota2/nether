@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  unstable,
+  ...
+}:
 let
   authDomain = config.nether.endpoints-public.auth.fqdn;
   netbirdDomain = config.nether.endpoints-public.netbird.fqdn;
@@ -67,6 +72,9 @@ in
       enable = true;
       enableNginx = false;
       domain = netbirdDomain;
+      dashboard.package = unstable.netbird-dashboard;
+      management.package = unstable.netbird-management;
+      signal.package = unstable.netbird-signal;
 
       dashboard.settings = {
         AUTH_AUTHORITY = "https://${authDomain}/application/o/netbird/";

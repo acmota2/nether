@@ -8,6 +8,7 @@
 
 let
   system = "x86_64-linux";
+  unstable = inputs.unstable.legacyPackages.${system};
   neovimPkg = inputs.dot-nix-neovim.packages.${system}.default;
 
   specificModules = {
@@ -26,7 +27,9 @@ let
     name: _:
     nixpkgs.lib.nixosSystem {
       inherit system;
-      specialArgs = { inherit inputs; };
+      specialArgs = {
+        inherit inputs unstable;
+      };
       modules = commonModules ++ [ specificModules.${name} ];
     };
 
@@ -41,7 +44,9 @@ in
   colmenaHive = colmena.lib.makeHive {
     meta = {
       nixpkgs = import nixpkgs { inherit system; };
-      specialArgs = { inherit inputs; };
+      specialArgs = {
+        inherit inputs unstable;
+      };
     };
 
     defaults = {
