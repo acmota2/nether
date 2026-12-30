@@ -51,6 +51,8 @@
     ../../disks/iscsi
     ../../k3s
     ../../k3s/node.nix
+    ../../services/s3/rustfs.nix
+    ../../virtualization
     ./hardware.nix
   ];
 }
