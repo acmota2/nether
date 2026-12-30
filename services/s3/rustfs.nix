@@ -36,7 +36,7 @@ in
       RUSTFS_ADDRESS=:${toString s3Port}
       RUSTFS_CONSOLE_ADDRESS=:${toString consolePort}
       RUSTFS_CONSOLE_ENABLE=true
-      RUSTFS_WEBSITE_DOMAINS=${config.nether.ingress.domain}
+      RUSTFS_WEBSITE_DOMAINS=s3.${config.nether.ingress.domain}
       RUSTFS_VOLUMES=/data
     '';
   };

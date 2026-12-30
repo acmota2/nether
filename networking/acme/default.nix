@@ -18,33 +18,35 @@ in
       inherit email;
       server = "https://acme-v02.api.letsencrypt.org/directory";
     };
-    certs =
-      {
-        ${ingress.domain} = {
-          dnsAuthoritativePropagationCheck = true;
-          dnsProvider = "cloudflare";
-          dnsResolver = "1.1.1.1:53";
-          domain = ingress.domain;
-          environmentFile = config.sops.secrets.cloudflare-token.path;
-          extraDomainNames = [ "*.${ingress.domain}" ];
-          group = config.nether.acme.group;
-          reloadServices = config.nether.acme.reloadServices;
-        };
+    certs = {
+      ${ingress.domain} = {
+        dnsAuthoritativePropagationCheck = true;
+        dnsProvider = "cloudflare";
+        dnsResolver = "1.1.1.1:53";
+        domain = ingress.domain;
+        environmentFile = config.sops.secrets.cloudflare-token.path;
+        extraDomainNames = [
+          "*.${ingress.domain}"
+          "*.s3.${ingress.domain}"
+        ];
+        group = config.nether.acme.group;
+        reloadServices = config.nether.acme.reloadServices;
+      };
+    }
+    // lib.mapAttrs' (
+      name: _:
+      let
+        fqdn = endpointsPublic.${name}.fqdn;
+      in
+      lib.nameValuePair fqdn {
+        dnsAuthoritativePropagationCheck = true;
+        dnsProvider = "cloudflare";
+        dnsResolver = "1.1.1.1:53";
+        domain = fqdn;
+        environmentFile = config.sops.secrets.cloudflare-token.path;
+        group = config.nether.acme.group;
+        reloadServices = [ "nginx-public" ];
       }
-      // lib.mapAttrs' (
-        name: _:
-        let
-          fqdn = endpointsPublic.${name}.fqdn;
-        in
-        lib.nameValuePair fqdn {
-          dnsAuthoritativePropagationCheck = true;
-          dnsProvider = "cloudflare";
-          dnsResolver = "1.1.1.1:53";
-          domain = fqdn;
-          environmentFile = config.sops.secrets.cloudflare-token.path;
-          group = config.nether.acme.group;
-          reloadServices = [ "nginx-public" ];
-        }
-      ) public.routes;
+    ) public.routes;
   };
 }
