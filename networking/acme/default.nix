@@ -27,7 +27,7 @@ in
         environmentFile = config.sops.secrets.cloudflare-token.path;
         extraDomainNames = [
           "*.${ingress.domain}"
-          "*.s3.${ingress.domain}"
+          "*.web.${ingress.domain}"
         ];
         group = config.nether.acme.group;
         reloadServices = config.nether.acme.reloadServices;

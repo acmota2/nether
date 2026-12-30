@@ -36,7 +36,7 @@ in
       port = 8080;
       websockets = true;
     };
-    "tech-blog-bucket.s3" = {
+    "tech-blog-bucket.web" = {
       host = service-hosts.nas-control;
       port = 9000;
       websockets = false;
