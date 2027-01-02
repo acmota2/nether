@@ -6,6 +6,7 @@ let
     a = {
       "nether" = lib.removeAttrs config.nether.hosts [ "mc" ] // {
         git = config.nether.service-hosts.services-control;
+        nas = config.nether.service-hosts.nas-control;
       };
 
       "." = {
