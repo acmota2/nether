@@ -9,6 +9,8 @@ let
   netbirdDomain = config.nether.endpoints-public.netbird.fqdn;
   netbirdSecretsFile = ../../secrets/netbird.yaml;
   relayPort = config.nether.netbird.relayPort;
+  relayCertDir = config.security.acme.certs.${netbirdDomain}.directory;
+  relayListenAddr = config.nether.ingress-public.address;
 in
 {
   options.nether.netbird = {
@@ -113,7 +115,10 @@ in
             ];
           };
           Relay = {
-            Addresses = [ "rels://${netbirdDomain}:443" ];
+            Addresses = [
+              "rels://${netbirdDomain}:443"
+              "rels://${netbirdDomain}:${toString relayPort}"
+            ];
             CredentialsTTL = "24h";
             Secret._secret = config.sops.secrets.relay_secret.path;
           };
@@ -121,13 +126,28 @@ in
       };
     };
 
+    # Direct relay access on relayPort (TCP WebSocket + UDP QUIC, TLS terminated
+    # by the relay with the ACME cert) so clients can race QUIC against the
+    # ws-through-nginx path on 443 instead of relying on TCP alone.
+    networking.firewall = {
+      allowedTCPPorts = [ relayPort ];
+      allowedUDPPorts = [ relayPort ];
+    };
+
     virtualisation.oci-containers.containers.netbird-relay = {
       image = "docker.io/netbirdio/relay:0.85.2";
-      ports = [ "127.0.0.1:${toString relayPort}:${toString relayPort}" ];
+      ports = [
+        "127.0.0.1:${toString relayPort}:${toString relayPort}"
+        "${relayListenAddr}:${toString relayPort}:${toString relayPort}/tcp"
+        "${relayListenAddr}:${toString relayPort}:${toString relayPort}/udp"
+      ];
+      volumes = [ "${relayCertDir}:/certs:ro" ];
       environment = {
         NB_LOG_LEVEL = "info";
         NB_LISTEN_ADDRESS = ":${toString relayPort}";
-        NB_EXPOSED_ADDRESS = "rels://${netbirdDomain}:443";
+        NB_EXPOSED_ADDRESS = "rels://${netbirdDomain}:${toString relayPort}";
+        NB_TLS_CERT_FILE = "/certs/fullchain.pem";
+        NB_TLS_KEY_FILE = "/certs/key.pem";
       };
       environmentFiles = [ config.sops.secrets.relay_env.path ];
     };

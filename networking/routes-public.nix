@@ -75,8 +75,13 @@
           '';
         };
         "/relay" = {
-          proxyPass = "http://127.0.0.1:${toString config.nether.netbird.relayPort}";
+          # Relay terminates TLS itself on relayPort; upstream is HTTPS.
+          proxyPass = "https://127.0.0.1:${toString config.nether.netbird.relayPort}";
           proxyWebsockets = true;
+          extraConfig = ''
+            proxy_ssl_verify off;
+            proxy_socket_keepalive on;
+          '';
         };
       };
     };

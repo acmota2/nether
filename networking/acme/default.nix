@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   inherit (config.nether) ingress;
   public = config.nether.ingress-public;
@@ -46,6 +51,10 @@ in
         environmentFile = config.sops.secrets.cloudflare-token.path;
         group = config.nether.acme.group;
         reloadServices = [ "nginx-public" ];
+        # NetBird relay reads the cert only at startup; restart it on renewal.
+        postRun = lib.optionalString (name == "netbird") ''
+          ${pkgs.systemd}/bin/systemctl restart podman-netbird-relay.service || true
+        '';
       }
     ) public.routes;
   };
